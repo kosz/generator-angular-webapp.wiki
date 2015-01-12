@@ -38,7 +38,7 @@ Let's create a footer partial. First we'll run the template generator to create 
 ```
 yo angular-webapp:template footer
 ```
-> When asked about the path enter src/app/main, indicating that the footer partial should be created as : 
+> When asked about the path enter `src/app/main`, indicating that the footer partial should be created as : 
 ```
 ./src/app/main/footer.html
 ``` 
