@@ -122,7 +122,7 @@ $scope.today = new Date();
 Refreshing your app with the address http://localhost:8000/test should now print a hard to read, date string, indicating today's date. 
 
 
-### Using bower to bring in dependencies
+### Using bower to install web app dependencies
 
 The date we just printed in the test controller, is very hard to read. We want to format it, but at the same time, we don't want to maintain the formatting code, knowing that there may already be mature external libraries that we can leverage. 
 
@@ -147,4 +147,17 @@ This is because we don't have moment.js included as a dependency in our project.
 bower install moment --save
 ```
 
-If gulp is running, then once bower finishes installing, the gulp watchers should inject the moment.js file into index.html and karma.conf.js, the specs should be re-ran and now no failures should show, and the index.html app should have been reloaded and now should show a more human readable date format. 
+If gulp is running, then once bower finishes installing, the gulp watchers should inject the moment.js file into index.html and karma.conf.js, the specs should be re-ran and now no failure
+
+### Improving the specs
+
+Our specs are now passing. But remember, spec scaffolding won't keep full spec coverage in your webapp. As things get added, or ideally, before they are even added, the specs should be modified.
+
+In this case, we are not covering the $scope variable today, which is printed in our view. Let's open up the test.controller.spec.js and add a test to make sure this variable is available and defined on the scope : 
+```javascript
+it('exposes $scope.today', function () {
+  expect($scope.today).toBeDefined();
+});
+```
+
+Save the file, and watch gulp re-run your spec suite, which now should have an extra test and they should all pass.
