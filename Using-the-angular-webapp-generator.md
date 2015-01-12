@@ -55,7 +55,7 @@ We are now ready to add this footer to all the pages. Since it should be shown i
 If gulp was running, the live-reload server should have reloaded your application in the browser, and your application should now show the default scaffolding text for the template. 
 
 
-### Creating a new controller
+### Scaffolding a new controller
 
 Let's create a controller which exposes an action that pops an alert box. We'll call it alertController. Use the following options for the controller subgenerator, to keep things consistent: 
 - path : src/app/main
@@ -88,8 +88,35 @@ Into a method with the planned behaviour:
 $scope.showAlert = function showAlert() {
   alert("Hello World");
 };
+```
 
 After saving this file, the live-reload server should reload the app page, and now the alert message should be displaying when clicking on the button. 
 
 > We didn't discuss about the fact that when scaffolding any new files, or adding any new ones by hand, the gulp inject plugin is setup to automatically inject these new files into index.html and karma.conf.js, making the new code available for the app page and tests. 
 
+### Scaffolding a new Route
+
+Theoretically the step above was not necessary, since we already have a main controller, sitting under the main route and main template. But for the purpose of illustrating the controller sub generator, it made a decent example. 
+
+The controller subgenerator uses the template subgenerator to generate templates, when the option is set to do so. Likewise the route subgenerator uses the controller ( which in turn uses the template ) subgenerator, to provide a complete route consisting of a `template` html file, a `index.js` file to define the route, and a `controller.js` file defining the controller ( and not to forget, a `controller.spec.js` file to test the controller ) 
+
+Understanding this let's generate a new route called test. 
+```
+yo angular-webapp:route test
+```
+- select the path for this route to be `src/app/test`. It makes sense for a route to have it's own directory. 
+- add no injections to the controller. note that the $scope is always injected by default
+- add no methods to the controller for now 
+- use $scope again 
+- select to create a template ( this should always be created for a route )
+
+As expected, the files have been created. Navigating your app to the route /test, should now display the scaffolded template. Let's replace the context of the `test.html` template with the following code : 
+```html
+Today's date is {{today}}
+```
+Let's also update the test.controller.js file to include the today variable which is expected by the template
+```js
+$scope.today = new Date();
+```
+
+Refreshing your app with the address http://localhost:8000/test should now print a hard to read, date string, indicating today's date. 
