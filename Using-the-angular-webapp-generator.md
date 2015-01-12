@@ -160,4 +160,5 @@ it('exposes $scope.today', function () {
 });
 ```
 
-Save the file, and watch gulp re-run your spec suite, which now should have an extra test and they should all pass.
+Save the file, and watch gulp re-run your spec suite, which now should have an extra test and pass every test.
+> Note that while you do have to write and refactor tests as your app evolves, the test scaffolding does make things easier. In the case above the availability of the $scope variable in our test clojure, and the instantiation of the controller were already scaffolded, making writing the actual test a lot simpler. 
