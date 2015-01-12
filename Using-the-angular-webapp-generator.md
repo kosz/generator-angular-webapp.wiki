@@ -120,3 +120,31 @@ $scope.today = new Date();
 ```
 
 Refreshing your app with the address http://localhost:8000/test should now print a hard to read, date string, indicating today's date. 
+
+
+### Using bower to bring in dependencies
+
+The date we just printed in the test controller, is very hard to read. We want to format it, but at the same time, we don't want to maintain the formatting code, knowing that there may already be mature external libraries that we can leverage. 
+
+Moment.js is one of these libraries, and it's the perfect thing for our current needs of formatting a date. 
+
+Let's first modify the test controller code from our old version : 
+```js
+$scope.today = new Date();
+```
+To a new version which uses moment to print a user friendly formatted date: 
+```js
+$scope.today = moment().format('LLL');
+```
+
+Opps ... our specs are now failing and the app is not printing the date anymore, instead it just prints : 
+```
+Today's date is {{today}}
+```
+
+This is because we don't have moment.js included as a dependency in our project. So let's add it with bower : 
+```
+bower install moment --save
+```
+
+If gulp is running, then once bower finishes installing, the gulp watchers should inject the moment.js file into index.html and karma.conf.js, the specs should be re-ran and now no failures should show, and the index.html app should have been reloaded and now should show a more human readable date format. 
