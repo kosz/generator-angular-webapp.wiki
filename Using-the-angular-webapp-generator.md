@@ -16,7 +16,7 @@ npm install bower -g
 npm install yeoman -g
 ```
 
-Then create a director for your project and cd into it: 
+Then create a directory for your project and cd into it: 
 ```
 mkdir my-new-project && cd $
 ```
