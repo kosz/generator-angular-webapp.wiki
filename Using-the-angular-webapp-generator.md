@@ -5,12 +5,15 @@ First, globally install the generator using npm :
 npm install generator-angular-webapp -g
 ```
 
-Make sure gulp and bower are also globally installed : 
+Make sure gulp, bower and yeoman are also globally installed : 
 ``` 
 npm install gulp -g
 ```
 ```
 npm install bower -g
+```
+```
+npm install yeoman -g
 ```
 
 Then create a director for your project and cd into it: 
@@ -50,3 +53,43 @@ We are now ready to add this footer to all the pages. Since it should be shown i
 ```
 
 If gulp was running, the live-reload server should have reloaded your application in the browser, and your application should now show the default scaffolding text for the template. 
+
+
+### Creating a new controller
+
+Let's create a controller which exposes an action that pops an alert box. We'll call it alertController. Use the following options for the controller subgenerator, to keep things consistent: 
+- path : src/app/main
+- Don't inject any items ( leave the list blank )
+- Add a single method to be declared on the scope : showAlert
+- Do not create a template
+- Use $scope
+Keeping those recommended config parameters in mind call : 
+```
+yo angular-webapp:controller alertController
+```
+You will notice that two files have been created. A controller file and a controller.spec file. Have a look at the spec file. You will notice that testing has been scaffolded for the showAlert method. The gulp output should now print that 5 tests are passing, since this new controller had 2 tests scaffolded. 
+
+Let's open up the main.html template now, and add the following HTML snippet, which uses our newly generated controller: 
+```html
+<div ng-controller="alertController">
+ <button ng-click="showAlert()">Show Alert</button>
+</div>
+```
+Save the file and the live-reload server should reload your app page, now showing the button inside the main template ( which sits behind the main route, which is why it shows on the root of your app / ).
+
+Clicking on the Show Alert button, won't do anything ... that's right ... We have the method scaffolded but we need to implement the logic. Let's open the alertController.controller.js file and turn our stub method : 
+```javascript
+$scope.showAlert = function showAlert() {
+
+};
+```
+Into a method with the planned behaviour: 
+```javascript
+$scope.showAlert = function showAlert() {
+  alert("Hello World");
+};
+
+After saving this file, the live-reload server should reload the app page, and now the alert message should be displaying when clicking on the button. 
+
+> We didn't discuss about the fact that when scaffolding any new files, or adding any new ones by hand, the gulp inject plugin is setup to automatically inject these new files into index.html and karma.conf.js, making the new code available for the app page and tests. 
+
