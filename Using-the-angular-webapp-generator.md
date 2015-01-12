@@ -110,9 +110,9 @@ yo angular-webapp:route test
 - use $scope again 
 - select to create a template ( this should always be created for a route )
 
-As expected, the files have been created. Navigating your app to the route /test, should now display the scaffolded template. Let's replace the context of the `test.html` template with the following code : 
+As expected, the files have been created. Navigating your app to the route /test, should now display the scaffolded template. Let's replace the content of the `test.html` template with the following code : 
 ```html
-Today's date is {{today}}
+<span>Today's date is {{today}}</span>
 ```
 Let's also update the test.controller.js file to include the today variable which is expected by the template
 ```js
@@ -137,7 +137,7 @@ To a new version which uses moment to print a user friendly formatted date:
 $scope.today = moment().format('LLL');
 ```
 
-Opps ... our specs are now failing and the app is not printing the date anymore, instead it just prints : 
+Oops ... our specs are now failing and the app is not printing the date anymore, instead it just prints : 
 ```
 Today's date is {{today}}
 ```
@@ -161,4 +161,4 @@ it('exposes $scope.today', function () {
 ```
 
 Save the file, and watch gulp re-run your spec suite, which now should have an extra test and pass every test.
-> Note that while you do have to write and refactor tests as your app evolves, the test scaffolding does make things easier. In the case above the availability of the $scope variable in our test clojure, and the instantiation of the controller were already scaffolded, making writing the actual test a lot simpler. 
+> Note that while you do have to write and refactor tests as your app evolves, the test scaffolding does make things easier. In the case above the availability of the $scope variable in our test closure, and the instantiation of the controller were already scaffolded, making writing the actual test a lot simpler. 
