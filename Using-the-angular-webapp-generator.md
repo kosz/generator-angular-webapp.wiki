@@ -1,3 +1,5 @@
+> Note: this document has been written for version 0.1.4 in early January 2015 
+
 ## Setup
 
 First, globally install the generator using npm : 
